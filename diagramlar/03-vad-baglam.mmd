@@ -1,0 +1,12 @@
+flowchart LR
+    Aday[Başvuru Sahibi / Gönüllü]
+    Vet[Veteriner Hekim]
+    Yon[Barınak Sorumlusu]
+    S0((0<br/>PatiDostu Sahiplendirme<br/>ve Sağlık Sistemi))
+
+    Aday -- "aday bilgileri, sahiplendirme başvurusu" --> S0
+    S0 -- "hayvan listesi, başvuru sonucu" --> Aday
+    Vet -- "aşı ve muayene kaydı" --> S0
+    S0 -- "yaklaşan aşı listesi" --> Vet
+    S0 -- "bekleyen başvurular, aylık rapor" --> Yon
+    Yon -- "hayvan kaydı, onay/red/teslim kararı" --> S0

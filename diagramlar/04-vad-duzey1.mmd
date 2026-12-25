@@ -1,0 +1,38 @@
+flowchart LR
+    Aday[Başvuru Sahibi / Gönüllü]
+    Vet[Veteriner Hekim]
+    Yon[Barınak Sorumlusu]
+
+    P1([1.0 Hayvan Yönetimi])
+    P2([2.0 Sağlık/Aşı Takibi])
+    P3([3.0 Başvuru ve Onay])
+    P4([4.0 Raporlama])
+
+    D1[(D1 Hayvanlar)]
+    D2[(D2 Sağlık Kayıtları)]
+    D3[(D3 Aday Sahipler)]
+    D4[(D4 Başvurular)]
+
+    Yon -- "hayvan kaydı" --> P1
+    P1 -- "yeni/güncel hayvan" --> D1
+    D1 -- "hayvan listesi" --> Aday
+
+    Vet -- "aşı ve muayene kaydı" --> P2
+    D1 -- "hayvan bilgisi" --> P2
+    P2 -- "yeni sağlık kaydı" --> D2
+
+    Aday -- "aday bilgileri, sahiplendirme başvurusu" --> P3
+    P3 -- "aday kaydı" --> D3
+    D1 -- "hayvan durumu" --> P3
+    D2 -- "aşı uygunluğu" --> P3
+    Yon -- "onay/red/teslim kararı" --> P3
+    P3 -- "başvuru kaydı" --> D4
+    P3 -- "durum güncelleme" --> D1
+    P3 -- "başvuru sonucu" --> Aday
+    D4 -- "bekleyen başvurular" --> Yon
+
+    D1 -- "hayvan verisi" --> P4
+    D2 -- "aşı tarihleri" --> P4
+    D4 -- "sahiplendirme verisi" --> P4
+    P4 -- "yaklaşan aşı listesi" --> Vet
+    P4 -- "aylık rapor" --> Yon

@@ -1,0 +1,11 @@
+flowchart TD
+    A([Başla]) --> B[/Aday ve hayvan bilgisi seç/]
+    B --> C{Hayvan durumu Müsait mi?}
+    C -- Hayır --> X[/Hata: Hayvan sahiplendirmeye uygun değil/] --> Z([Bitir])
+    C -- Evet --> D{Adayın aynı hayvana açık başvurusu var mı?}
+    D -- Evet --> Y[/Uyarı: Çift başvuru yapılamaz/] --> Z
+    D -- Hayır --> E{Hayvanın güncel aşı kaydı var mı?}
+    E -- Hayır --> W[/Uyarı: Önce veteriner aşı kaydı girmeli/] --> Z
+    E -- Evet --> F[Başvuru oluştur: Onaylandı]
+    F --> G[Hayvan durumunu Rezerve yap]
+    G --> H[/Adaya onay bildirimi göster/] --> Z

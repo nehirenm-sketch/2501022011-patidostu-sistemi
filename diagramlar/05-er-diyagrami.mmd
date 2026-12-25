@@ -1,0 +1,47 @@
+erDiagram
+    HAYVAN ||--o{ SAGLIK_KAYDI : "sahiptir"
+    HAYVAN ||--o{ BASVURU : "için yapılır"
+    ADAY_SAHIP ||--o{ BASVURU : "oluşturur"
+    KULLANICI ||--o{ BASVURU : "değerlendirir"
+
+    KULLANICI {
+        int kullanici_id PK
+        string ad_soyad
+        string eposta
+        string rol
+        string sifre_hash
+    }
+    HAYVAN {
+        int hayvan_id PK
+        string ad
+        string tur
+        string irk
+        int yas_ay
+        string cinsiyet
+        string durum
+    }
+    ADAY_SAHIP {
+        int aday_id PK
+        string ad_soyad
+        string telefon
+        string eposta
+        string ev_tipi
+        boolean deneyim_var_mi
+    }
+    BASVURU {
+        int basvuru_id PK
+        int hayvan_id FK
+        int aday_id FK
+        int degerlendiren_id FK
+        date basvuru_tarihi
+        string durum
+        string aciklama
+    }
+    SAGLIK_KAYDI {
+        int kayit_id PK
+        int hayvan_id FK
+        string islem_turu
+        date islem_tarihi
+        date sonraki_tarih
+        string veteriner_notu
+    }
